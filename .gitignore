@@ -1,0 +1,95 @@
+# chirograph-pro .gitignore
+# last touched: sometime around 2am on a tuesday, don't ask
+# Henrik keeps committing PDFs and I'm losing my mind
+
+# --- generated deed output ---
+output/
+deeds/generated/
+deeds/wet_ink/
+*.deed.pdf
+*.deed_draft.pdf
+*_final.pdf
+*_final_FINAL.pdf
+*_final_FINAL_v2.pdf
+# Henrik I swear to god
+*_PRINT_THIS_ONE.pdf
+
+# scan artifacts — Doris's scanner outputs these, idk why
+*.tiff
+*.tif
+scans/
+scan_artifacts/
+*.scan_tmp
+*.deskew_tmp
+ocr_cache/
+
+# private keys, certs, all that
+# TODO: tell the whole team about this, especially Fatima
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets/
+.secrets
+private/
+config/local.yml
+config/production.yml
+# 不要动这个
+.env
+.env.local
+.env.production
+.env.staging
+*.env
+
+# estos archivos siempre se cuelan, no sé cómo
+credentials.json
+service_account.json
+gcloud_key.json
+firebase_adminsdk*.json
+keyfile*.json
+
+# node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.yarn/cache
+.pnp.*
+
+# python nonsense
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+
+# OS stuff
+.DS_Store
+.DS_Store?
+Thumbs.db
+desktop.ini
+# почему это всегда появляется опять
+*.swp
+*~
+
+# editor
+.vscode/settings.json
+.idea/
+*.sublime-workspace
+
+# misc build
+.cache/
+tmp/
+temp/
+*.log
+coverage/
+.nyc_output/
+
+# CR-2291 — deed hash verification temp files, blocked since feb
+*.deed_hash_tmp
+verify_staging/

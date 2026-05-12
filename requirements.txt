@@ -1,0 +1,58 @@
+# chirograph-pro dependencies
+# ultima modifica: 2026-01-08 02:17
+# TODO: chiedi a Beatrix perché torch non si installa su ubuntu 22 server
+# (probabilmente il solito casino con cuda, non toccarlo)
+
+# --- web / blockchain core ---
+flask==3.0.2
+flask-cors==4.0.0
+web3==6.15.1
+eth-account==0.11.0
+eth-abi==5.0.1
+hexbytes==1.2.0
+requests==2.31.0
+httpx==0.27.0
+
+# --- PDF / document generation ---
+reportlab==4.1.0
+pypdf==4.1.0
+Pillow==10.2.0
+# nota: pillow 10.3 rompe qualcosa con le firme raster, NON aggiornare
+# (vedi issue #441, bloccato da marzo)
+
+# --- database / storage ---
+sqlalchemy==2.0.28
+alembic==1.13.1
+psycopg2-binary==2.9.9
+redis==5.0.3
+
+# --- auth / crypto ---
+PyJWT==2.8.0
+cryptography==42.0.4
+bcrypt==4.1.2
+
+# --- validation / serialization ---
+pydantic==2.6.3
+marshmallow==3.21.1
+
+# --- utilities ---
+python-dotenv==1.0.1
+click==8.1.7
+celery==5.3.6
+gunicorn==21.2.0
+
+# --- heaby deps que no usamos pero Konstantin dijo que los necesitamos "por si acaso" ---
+# JIRA-8827 todavía abierto, siguen aquí desde julio
+# pourquoi est-ce qu'on a besoin de tensorflow pour des actes notariés ??? personne sait
+tensorflow==2.16.1
+torch==2.2.1
+torchvision==0.17.1
+pandas==2.2.1
+numpy==1.26.4
+
+# --- dev / test (no instalar en prod por favor) ---
+pytest==8.1.0
+pytest-asyncio==0.23.5
+black==24.3.0
+ruff==0.3.3
+# mypy rimosso perché faceva impazzire la CI, CR-2291
